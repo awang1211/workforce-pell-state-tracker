@@ -46,3 +46,7 @@ Dates are not interchangeable:
 - detected date
 
 If the exact approval date is not published, do not infer one from the date the tracker discovered the source.
+
+## December 2026 comparison and limitations
+
+The December 16 snapshot, reconciled December 18, uses the Opportunity Data state and student-facing lists as comparison sources alongside the existing evidence base. Public-record matches are not equivalent to independently reverified original ED decisions. Preserve source hierarchy, unknown dates and verification caveats. Do not infer the timing of an approval from the date a list was observed. The national count excludes unmatched reports; stage 0 remains a research-status code, and Stage 5 requires student-access evidence.
