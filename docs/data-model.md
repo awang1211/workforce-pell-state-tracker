@@ -78,3 +78,16 @@ Purpose: maintain reproducible national headline counts and their methodology.
 **Grain:** one row per federal implementation rule/guidance topic.
 
 Purpose: preserve federal operational guidance separately from state implementation status.
+
+## Policy Lab crosswalk (2026-12-18)
+
+| Lab collection | Google Sheets tab | Matching key / handling |
+|---|---|---|
+| states | State_Status | State_Code; normalize Stage_Order and Overall_Stage; preserve baseline and comparison notes |
+| reviews | Review_Queue | Candidate_ID; map pending/approved and date-basis labels |
+| programs | Approved_Programs | Program_ID; distinguish state-only and federal approval; retain verification flags |
+| events | Event_History | ID → Event_ID; Date → Event_Date; Detected → Detected_Date; Summary → Description; URL → Source_URL |
+| national | National_Summary | As_of_Date; preserve dated methodology |
+| drafts | No equivalent tab | Weekly briefing drafts retained in Lab |
+
+Capacity_Building and Federal_Guidance remain separate Sheets tables. Lab state comparison metadata and baseline JSON are not wholesale copied into the publication schema. Program-level unknown dates and disbursement fields remain blank. The December import checked unique IDs and totals; semantic event overlap and primary-source coverage are not fully resolved.
