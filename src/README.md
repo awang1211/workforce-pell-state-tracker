@@ -1,19 +1,5 @@
 # Monitoring Pipeline Source
 
-The active Python/OpenAI monitoring pipeline currently lives in the local Codex project environment and should be copied into this directory.
+The local Python MVP is now versioned in this directory. See [setup, CLI usage and module map](../docs/monitoring-pipeline.md). Automated discovery remains a five-state pilot; manual ingestion uses the same validation and deduplication workflow. The only write destination is Google Sheets `Review_Queue`. The hosted Policy Lab is a separate workspace, not an implementation contained in `src/`.
 
-Expected components:
-- search provider abstraction
-- OpenAI web-search provider
-- source fetcher
-- HTML/PDF extraction
-- materiality classifier
-- structured extractor
-- validator
-- duplicate detector
-- Google Sheets gateway
-- manual URL ingestion
-- block-page / Cloudflare detection
-- tests
-
-Do not copy `.env` or service-account credentials into this folder.
+Never commit `.env` or service-account credentials.
