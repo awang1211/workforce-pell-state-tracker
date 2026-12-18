@@ -49,7 +49,7 @@ depend on governor or ED action are always Needs check. Rules cite the October 2
 
 ## Separate research and publication stores (2026-12-18)
 
-Policy Lab is the interactive evidence and briefing workspace; Google Sheets is the publication store feeding Tableau. The two are reconciled through assisted, controlled updates, not a live API. A single authoritative store with auditable synchronization is a future design objective. Preserve the local Python pipeline's candidate-only write boundary.
+Policy Workspace is the interactive evidence and briefing workspace; Google Sheets is the publication store feeding Tableau. The two are reconciled through assisted, controlled updates, not a live API. A single authoritative store with auditable synchronization is a future design objective. Preserve the local Python pipeline's candidate-only write boundary.
 
 ## Public-record comparison is not an ED census (2026-12-18)
 
