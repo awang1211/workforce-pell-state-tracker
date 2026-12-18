@@ -50,3 +50,7 @@ Fix:
 - regenerate the extract
 - save permanent extracts under `~/Documents/My Tableau Repository/Datasources/`
 - do not rely on temp paths
+
+## December 18, 2026 refresh
+
+The updated dashboard screenshot supplied by the maintainer displays 49 states at Stage 1–5, 39 at Stage 3+, one at Stage 0 and 15 at Stage 4+. The stage distribution is 0: 1, 1: 7, 2: 3, 3: 24, 4: 15, 5: 0. The Reviewed Flag measures nonzero stage, not proof that every primary source was audited. The refreshed dashboard uses the synchronized Sheets publication tables. Historical figures and screenshots remain dated; the live dashboard is the current reference.
