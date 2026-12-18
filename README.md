@@ -2,7 +2,7 @@
 
 An AI-assisted policy intelligence platform for monitoring, validating, and visualizing Workforce Pell implementation across the United States.
 
-**Live tools:** [Policy Lab](https://workforce-pell-policy-lab.effortlessfable6.chatgpt.site/) · [Tableau dashboard](https://public.tableau.com/app/profile/anruo.wang5635/viz/WorkforcePellGrantStatewideImplementationTracker/Tracker?publish=yes) · [Institutional readiness checker](https://workforce-pell-checker.streamlit.app/)
+**Live tools:** [Policy Workspace](https://workforce-pell-policy-lab.effortlessfable6.chatgpt.site/) · [Tableau dashboard](https://public.tableau.com/app/profile/anruo.wang5635/viz/WorkforcePellGrantStatewideImplementationTracker/Tracker?publish=yes) · [Institutional readiness checker](https://workforce-pell-checker.streamlit.app/)
 
 The original State Tracker remains the foundation of the platform.
 
@@ -28,8 +28,8 @@ Of the 50 records, 25 are classified as ED-announced and 25 as state-roster docu
 
 **Tableau snapshot (December 18):** 49 states coded Stage 1–5, 39 at Stage 3 or higher, 15 at Stage 4 or higher, and one at Stage 0. Stage 0 does not prove inactivity. [View the updated live Tableau dashboard](https://public.tableau.com/app/profile/anruo.wang5635/viz/WorkforcePellGrantStatewideImplementationTracker/Tracker?publish=yes).
 
-<img width="1430" height="856" alt="Historical Tableau dashboard" src="https://github.com/user-attachments/assets/2d02c7b4-3d5f-44dc-a407-be0bb52471f4" />
-<sub>Historical dashboard illustration (October 21, 2026); use the live dashboard for the December update.</sub>
+<img width="2880" height="1800" alt="image" src="https://github.com/user-attachments/assets/9f1cb746-1cb3-4995-a1c2-9a119396afc0" />
+<sub>Dashboard illustration (December 18, 2026).</sub>
 
 ## What the tracker answers
 
@@ -50,15 +50,15 @@ A public self-check tool lets institutions enter a short-term program's details 
 
 **Try it:** [workforce-pell-checker.streamlit.app](https://workforce-pell-checker.streamlit.app/) · Code, rules, and tests: [`checker/`](checker/README.md)
 
-## Policy Lab
+## Policy Workspace
 
-[Open the Workforce Pell Policy Lab](https://workforce-pell-policy-lab.effortlessfable6.chatgpt.site/). The interactive research workspace brings together state implementation status, program approvals, event history, a review queue, evidence tracking, QA and weekly policy briefing drafts. It is designed as a multilingual interface for English, Chinese and Spanish; localization coverage may vary.
+[Open the Workforce Pell Policy Workspace](https://workforce-pell-policy-lab.effortlessfable6.chatgpt.site/). The interactive research workspace (built by ChatGPT Astra 6.3) brings together my original datasets stored in Google Sheets, which contain state implementation status, program approvals, event history, a review queue, evidence tracking, QA and weekly policy briefing drafts. It is designed as a multilingual interface for English, Chinese and Spanish. This Workspace is intended for a more interactive and accessible demonstration of all the data behind.
 
-The workspace and Google Sheets currently maintain separate stores. December 18 data were reconciled through an assisted synchronization, not a live API integration. Google Sheets remains the publication backend for Tableau. The Lab's hosted implementation is not included in this repository.
+The workspace and Google Sheets currently maintain separate stores. December 18 data were reconciled through an assisted synchronization, not a live API integration. Google Sheets remains the publication backend for Tableau. The Workspace's hosted implementation is not included in this repository.
 
 ## Current architecture
 
-**Research workspace:** [Policy Lab](https://workforce-pell-policy-lab.effortlessfable6.chatgpt.site/)  
+**Research workspace:** [Policy Workspace](https://workforce-pell-policy-lab.effortlessfable6.chatgpt.site/)  
 **Visualization:** [Tableau Public](https://public.tableau.com/app/profile/anruo.wang5635/viz/WorkforcePellGrantStatewideImplementationTracker/Tracker?publish=yes)  
 **Operational backend:** [Google Sheets](https://docs.google.com/spreadsheets/d/1rhVtZF4VRqX-_yOFa4gCSe73H8bMqkhNPm9U_hHtNrM/edit?usp=sharing)  
 **Monitoring:** Python + OpenAI-assisted source discovery/extraction  
@@ -73,19 +73,19 @@ This project combines policy research, a structured Google Sheets backend, Table
 flowchart TD
     A["Official sources / Web search / Manual URL"] --> B["Python monitoring: retrieval, classification, extraction, QA"]
     B --> C["Google Sheets Review Queue"]
-    A --> D["Policy Lab: assisted evidence monitoring"]
-    D --> E["Lab review queue and evidence records"]
+    A --> D["Policy Workspace: assisted evidence monitoring"]
+    D --> E["Workspace review queue and evidence records"]
     C --> F["Analyst review / publication decision"]
     E --> F
     F --> G["Google Sheets publication tables"]
-    F --> H["Policy Lab research tables"]
+    F --> H["Policy Workspace research tables"]
     H -. "Assisted reconciliation, not live sync" .-> G
     G --> I["Tableau Public: refresh and republish"]
     H --> J["Weekly policy briefing drafts"]
     G -. "State context" .-> K["Streamlit readiness checker"]
 ```
 
-The local Python pipeline appends candidates only; it does not automatically publish authoritative status changes. Lab review labels may reflect AI-assisted source comparison rather than independent primary-source verification. The diagram shows logical workflow boundaries, not an implemented automated connector between stores.
+The local Python pipeline appends candidates only; it does not automatically publish authoritative status changes. Workspace review labels may reflect AI-assisted source comparison rather than independent primary-source verification. The diagram shows logical workflow boundaries, not an implemented automated connector between stores.
 
 ## Core tables
 
@@ -118,7 +118,7 @@ Important: Stage 4 intentionally includes both state-approved and federally appr
 2. **State approval ≠ federal approval.** These are recorded separately.
 3. **Material event ≠ stage change.** An event can matter without changing the state's stage.
 4. **Event date ≠ publication date ≠ detection date.** Date basis is explicitly recorded.
-5. **The local Python pipeline never directly overwrites authoritative state status.** Candidate updates go through review; assisted Lab-to-Sheets imports preserve review status and verification limitations.
+5. **The local Python pipeline never directly overwrites authoritative state status.** Candidate updates go through review; assisted Workspace-to-Sheets imports preserve review status and verification limitations.
 6. **Provenance is part of the data model.** State, event, source URL, evidence excerpt, and analyst decision should remain traceable.
 
 ## Repository structure
