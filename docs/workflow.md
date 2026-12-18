@@ -40,10 +40,10 @@ Retrieval method should be recorded as `direct_html`, `direct_pdf`, `web_search_
 ## Publication gate
 The AI pipeline must never directly overwrite `State_Status` or `Event_History` in the MVP. Human review is the publication gate.
 
-## Policy Lab and assisted synchronization (2026-12-18)
+## Policy Workspace and assisted synchronization (2026-12-18)
 
-The [Policy Lab](https://workforce-pell-policy-lab.effortlessfable6.chatgpt.site/) stores its own state, program, event, review, national snapshot and weekly briefing records. Weekly monitoring generates a Chinese-language draft on Fridays at 10:00 AM ET; new evidence enters the review queue. A scheduled draft is not an automatic publication.
+The [Policy Workspace](https://workforce-pell-policy-lab.effortlessfable6.chatgpt.site/) stores its own state, program, event, review, national snapshot and weekly briefing records. Weekly monitoring generates a Chinese-language draft on Fridays at 10:00 AM ET; new evidence enters the review queue. A scheduled draft is not an automatic publication.
 
-Reconciliation procedure: read the Lab and Sheets snapshots; compare stable IDs and the November 17 baseline; preserve pending candidates; normalize stage and review labels to the destination schema; append new programs and events; update reviewed stage/approval fields; retain secondary-source caveats; reconcile totals and refresh Tableau manually. Review labels inherited from the Lab may represent AI-assisted cross-checks. Do not treat them as proof of independent primary-source review.
+Reconciliation procedure: read the Workspace and Sheets snapshots; compare stable IDs and the November 17 baseline; preserve pending candidates; normalize stage and review labels to the destination schema; append new programs and events; update reviewed stage/approval fields; retain secondary-source caveats; reconcile totals and refresh Tableau manually. Review labels inherited from the Workspace may represent AI-assisted cross-checks. Do not treat them as proof of independent primary-source review.
 
 There is no real-time or bidirectional synchronization implemented. The Python CLI's Review_Queue-only write boundary remains unchanged. Semantic event deduplication and original-source verification remain follow-up QA tasks.
