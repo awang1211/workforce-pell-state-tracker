@@ -138,7 +138,7 @@ workforce-pell-state-tracker/
 │   ├── workflow.md
 │   ├── decisions.md
 │   ├── monitoring-pipeline.md
-│   ├── policy-lab.md
+│   ├── policy-workspace.md
 │   ├── tableau-build-log.md
 │   └── security.md
 ├── src/
@@ -209,7 +209,7 @@ Planned next steps, roughly in priority order:
    enrollment pages and disbursement announcements first in states with federally approved programs
    (e.g., North Carolina, Texas, Iowa).
 4. **Close data gaps.** Florida's eight public-record matches are now represented. Verify secondary-source records against primary sources, reconcile New Jersey program identities, and resolve the North Carolina and Indiana pending leads.
-6. **Unify data governance.** Design a controlled, auditable Lab-to-Sheets synchronization with a single authoritative publication store; validate semantic deduplication and preserve review gates.
+6. **Unify data governance.** Design a controlled, auditable Workspace-to-Sheets synchronization with a single authoritative publication store; validate semantic deduplication and preserve review gates.
 5. **Refresh the analysis** after the next round of state decisions in early 2027, and compare results with the
    2026-11-17 snapshot.
 
@@ -219,4 +219,4 @@ Planned next steps, roughly in priority order:
 
 ## Status
 
-Active project. Policy Lab, Google Sheets and Tableau were updated in the December 18 release. The November 17 analytical dataset remains frozen for reproducibility.
+Active project. Policy Workspace, Google Sheets and Tableau were updated in the December 18 release. The November 17 analytical dataset remains frozen for reproducibility.
