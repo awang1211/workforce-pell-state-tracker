@@ -46,3 +46,11 @@ than the live sheet, so results can be reproduced. Updates to the live tracker d
 ## The readiness checker never gives a final determination (2026-11-23)
 The checker in `checker/` marks each rule Met, Not met, or Needs check. "Not sure" answers and rules that
 depend on governor or ED action are always Needs check. Rules cite the October 2026 FSA Workforce Pell FAQs.
+
+## Separate research and publication stores (2026-12-18)
+
+Policy Lab is the interactive evidence and briefing workspace; Google Sheets is the publication store feeding Tableau. The two are reconciled through assisted, controlled updates, not a live API. A single authoritative store with auditable synchronization is a future design objective. Preserve the local Python pipeline's candidate-only write boundary.
+
+## Public-record comparison is not an ED census (2026-12-18)
+
+The December 16 comparison matches 50 federally approved programs at 27 institutions in 11 states. Secondary compilations retain evidence flags; the reported 17th North Carolina approval is not counted until matched. Florida's 109 framework inventory is not an approval count. Unknown disbursement is not Stage 5. The November 17 analysis remains frozen.
