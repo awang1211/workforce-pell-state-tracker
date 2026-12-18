@@ -1,6 +1,10 @@
-# Workforce Pell State Tracker
+# Workforce Pell Policy Intelligence Platform
 
-A state policy intelligence system for tracking Workforce Pell implementation across the United States.
+An AI-assisted policy intelligence platform for monitoring, validating, and visualizing Workforce Pell implementation across the United States.
+
+**Live tools:** [Policy Lab](https://workforce-pell-policy-lab.effortlessfable6.chatgpt.site/) · [Tableau dashboard](https://public.tableau.com/app/profile/anruo.wang5635/viz/WorkforcePellGrantStatewideImplementationTracker/Tracker?publish=yes) · [Institutional readiness checker](https://workforce-pell-checker.streamlit.app/)
+
+The original State Tracker remains the foundation of the platform.
 
 ## What is Workforce Pell?
 
@@ -10,13 +14,22 @@ A state policy intelligence system for tracking Workforce Pell implementation ac
 **Official reference:** [U.S. Department of Education — Workforce Pell Grant Final Rule Fact Sheet](https://www.ed.gov/media/document/workforce-pell-grant-final-rule-fact-sheet-114075.pdf)
 
 
-As of **November 17, 2026**, the tracker records **35 federally approved programs on the public record across 17 institutions in 7 states**. Of those, **22 were announced directly by the U.S. Department of Education** and **13 are documented as federally approved by official state rosters or institutions**. Three newly state-listed Eastern Iowa Community Colleges records are retained with an additional verification flag because a separate ED announcement has not yet been identified.
+## Latest implementation snapshot
 
+**Public-record comparison: December 16, 2026; synchronized December 18, 2026.**
 
-<img width="1430" height="856" alt="Screenshot 2026-11-04 at 11 13 33 PM" src="https://github.com/user-attachments/assets/2d02c7b4-3d5f-44dc-a407-be0bb52471f4" />
-<sub>Dashboard snapshot shown above reflects data through October 21, 2026.</sub>
+| Metric | November 17 | December 16 |
+|---|---:|---:|
+| Federally approved programs on the public record | 35 | 50 |
+| Institutions represented | 17 | 27 |
+| States with federal approvals | 7 | 11 |
 
-[View the live Tableau Public dashboard here](https://public.tableau.com/app/profile/anruo.wang5635/viz/WorkforcePellGrantStatewideImplementationTracker/Tracker?publish=yes)
+Of the 50 records, 25 are classified as ED-announced and 25 as state-roster documented in the current comparison. These are public-record matches, not a comprehensive independent federal audit. The December 17 report of a 17th North Carolina approval is excluded pending program identification. Federal approval is not evidence of Pell disbursement.
+
+**Tableau snapshot (December 18):** 49 states coded Stage 1–5, 39 at Stage 3 or higher, 15 at Stage 4 or higher, and one at Stage 0. Stage 0 does not prove inactivity. [View the updated live Tableau dashboard](https://public.tableau.com/app/profile/anruo.wang5635/viz/WorkforcePellGrantStatewideImplementationTracker/Tracker?publish=yes).
+
+<img width="1430" height="856" alt="Historical Tableau dashboard" src="https://github.com/user-attachments/assets/2d02c7b4-3d5f-44dc-a407-be0bb52471f4" />
+<sub>Historical dashboard illustration (October 21, 2026); use the live dashboard for the December update.</sub>
 
 ## What the tracker answers
 
@@ -37,8 +50,15 @@ A public self-check tool lets institutions enter a short-term program's details 
 
 **Try it:** [workforce-pell-checker.streamlit.app](https://workforce-pell-checker.streamlit.app/) · Code, rules, and tests: [`checker/`](checker/README.md)
 
+## Policy Lab
+
+[Open the Workforce Pell Policy Lab](https://workforce-pell-policy-lab.effortlessfable6.chatgpt.site/). The interactive research workspace brings together state implementation status, program approvals, event history, a review queue, evidence tracking, QA and weekly policy briefing drafts. It is designed as a multilingual interface for English, Chinese and Spanish; localization coverage may vary.
+
+The workspace and Google Sheets currently maintain separate stores. December 18 data were reconciled through an assisted synchronization, not a live API integration. Google Sheets remains the publication backend for Tableau. The Lab's hosted implementation is not included in this repository.
+
 ## Current architecture
 
+**Research workspace:** [Policy Lab](https://workforce-pell-policy-lab.effortlessfable6.chatgpt.site/)  
 **Visualization:** [Tableau Public](https://public.tableau.com/app/profile/anruo.wang5635/viz/WorkforcePellGrantStatewideImplementationTracker/Tracker?publish=yes)  
 **Operational backend:** [Google Sheets](https://docs.google.com/spreadsheets/d/1rhVtZF4VRqX-_yOFa4gCSe73H8bMqkhNPm9U_hHtNrM/edit?usp=sharing)  
 **Monitoring:** Python + OpenAI-assisted source discovery/extraction  
@@ -49,23 +69,23 @@ This project combines policy research, a structured Google Sheets backend, Table
 
 ### Monitoring architecture
 
-The monitoring pipeline is designed as a human-in-the-loop system: automation accelerates source discovery, extraction, validation, and deduplication, while authoritative state-status changes remain subject to analyst review.
-
 ```mermaid
-flowchart LR
-    A[Official sources / Web search / Manual URL]
-    B[Source retrieval]
-    C[HTML / PDF extraction]
-    D[Materiality classification]
-    E[Structured event extraction]
-    F[Validation + duplicate checking]
-    G[Review Queue]
-    H[Human review]
-    I[State_Status / Event_History / Approved_Programs]
-    J[Tableau dashboard]
-
-    A --> B --> C --> D --> E --> F --> G --> H --> I --> J
+flowchart TD
+    A["Official sources / Web search / Manual URL"] --> B["Python monitoring: retrieval, classification, extraction, QA"]
+    B --> C["Google Sheets Review Queue"]
+    A --> D["Policy Lab: assisted evidence monitoring"]
+    D --> E["Lab review queue and evidence records"]
+    C --> F["Analyst review / publication decision"]
+    E --> F
+    F --> G["Google Sheets publication tables"]
+    F --> H["Policy Lab research tables"]
+    H -. "Assisted reconciliation, not live sync" .-> G
+    G --> I["Tableau Public: refresh and republish"]
+    H --> J["Weekly policy briefing drafts"]
+    G -. "State context" .-> K["Streamlit readiness checker"]
 ```
+
+The local Python pipeline appends candidates only; it does not automatically publish authoritative status changes. Lab review labels may reflect AI-assisted source comparison rather than independent primary-source verification. The diagram shows logical workflow boundaries, not an implemented automated connector between stores.
 
 ## Core tables
 
@@ -98,7 +118,7 @@ Important: Stage 4 intentionally includes both state-approved and federally appr
 2. **State approval ≠ federal approval.** These are recorded separately.
 3. **Material event ≠ stage change.** An event can matter without changing the state's stage.
 4. **Event date ≠ publication date ≠ detection date.** Date basis is explicitly recorded.
-5. **AI never directly overwrites authoritative state status.** Candidate updates go through human review.
+5. **The local Python pipeline never directly overwrites authoritative state status.** Candidate updates go through review; assisted Lab-to-Sheets imports preserve review status and verification limitations.
 6. **Provenance is part of the data model.** State, event, source URL, evidence excerpt, and analyst decision should remain traceable.
 
 ## Repository structure
@@ -107,6 +127,7 @@ Important: Stage 4 intentionally includes both state-approved and federally appr
 workforce-pell-state-tracker/
 ├── README.md
 ├── requirements.txt
+├── .env.example
 ├── .gitignore
 ├── config/
 │   └── states.json
@@ -117,9 +138,11 @@ workforce-pell-state-tracker/
 │   ├── workflow.md
 │   ├── decisions.md
 │   ├── monitoring-pipeline.md
+│   ├── policy-lab.md
 │   ├── tableau-build-log.md
 │   └── security.md
 ├── src/
+│   ├── README.md
 │   ├── __init__.py
 │   ├── main.py
 │   ├── pipeline.py
@@ -185,15 +208,15 @@ Planned next steps, roughly in priority order:
 3. **Verify student access (Stage 5).** No state yet meets the Stage 5 evidence standard. Track institution
    enrollment pages and disbursement announcements first in states with federally approved programs
    (e.g., North Carolina, Texas, Iowa).
-4. **Close data gaps.** Add Florida's four federally approved programs to `Approved_Programs`, and replace
-   third-party sources with official ones for the roughly 23 states that rely on implementation trackers.
+4. **Close data gaps.** Florida's eight public-record matches are now represented. Verify secondary-source records against primary sources, reconcile New Jersey program identities, and resolve the North Carolina and Indiana pending leads.
+6. **Unify data governance.** Design a controlled, auditable Lab-to-Sheets synchronization with a single authoritative publication store; validate semantic deduplication and preserve review gates.
 5. **Refresh the analysis** after the next round of state decisions in early 2027, and compare results with the
    2026-11-17 snapshot.
 
 ## Portfolio framing
 
-> Built a state policy intelligence system for Workforce Pell that combines a structured state-level data model, implementation taxonomy, Tableau visualization, provenance-aware event history, and an AI-assisted human-in-the-loop monitoring pipeline.
+> Built an AI-assisted policy intelligence platform integrating a state-level implementation taxonomy, provenance-aware data model, Python monitoring pipeline, interactive research workspace, Tableau visualization, institutional eligibility self-check, and reproducible policy analysis.
 
 ## Status
 
-Active project. The live Google Sheets backend and Tableau dashboard continue to be updated as states move through implementation.
+Active project. Policy Lab, Google Sheets and Tableau were updated in the December 18 release. The November 17 analytical dataset remains frozen for reproducibility.
