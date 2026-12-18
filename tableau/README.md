@@ -9,4 +9,4 @@ This avoids committing local Tableau extract files or machine-specific data-sour
 
 ## December 18 refresh
 
-The current dashboard shows 49 states coded Stage 1–5, 39 at Stage 3+, 15 at Stage 4+, and one at Stage 0. These are stage-based metrics, not counts of federal approvals. Google Sheets is the publication source; the Policy Lab is a separate research workspace reconciled through assisted updates. See [Policy Lab documentation](../docs/policy-lab.md).
+The current dashboard shows 49 states coded Stage 1–5, 39 at Stage 3+, 15 at Stage 4+, and one at Stage 0. These are stage-based metrics, not counts of federal approvals. Google Sheets is the publication source; the Policy Workspace is a separate research workspace reconciled through assisted updates. See [Policy Workspace documentation](../docs/policy-workspace.md).
